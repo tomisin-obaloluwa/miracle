@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+  --font-display: "DM Sans", sans-serif;
+
+  --color-primary-gold: #B8860B;
+  --color-gold-light: #D4A017;
+  --color-deep-bg: var(--deep-bg);
+  --color-accent-neon: var(--accent-neon);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-mid: var(--surface-mid);
+  --color-text-on-dark: var(--text-main);
+  --color-text-secondary-dark: var(--text-secondary);
+  --color-accent-green: #2D6A4F;
+  --color-accent-green-light: #52B788;
+  --color-light-bg: #FDFAF4;
+  --color-text-on-light: #1C1A14;
+  --color-text-secondary-light: #6B6560;
+  --color-border-gold: var(--border-color);
+}
+
+:root {
+  --deep-bg: #080808;
+  --accent-neon: #00FF55;
+  --surface-dark: #111810;
+  --surface-mid: #1A1208;
+  --text-main: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --border-color: rgba(255, 255, 255, 0.1);
+  --grid-opacity: 0.1;
+  --accent-block-opacity: 0.4;
+}
+
+:root.light {
+  --deep-bg: #ffffff;
+  --accent-neon: #008822;
+  --surface-dark: #f5f5f5;
+  --surface-mid: #fafafa;
+  --text-main: #080808;
+  --text-secondary: rgba(0, 0, 0, 0.6);
+  --border-color: rgba(0, 0, 0, 0.1);
+  --grid-opacity: 0.05;
+  --accent-block-opacity: 0.1;
+}
+
+@layer base {
+  body {
+    @apply bg-deep-bg text-text-on-dark font-sans antialiased transition-colors duration-300;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans font-bold uppercase tracking-tighter;
+  }
+}
+
+.grid-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--grid-opacity);
+  background-image: 
+    linear-gradient(to right, var(--text-main) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--text-main) 1px, transparent 1px);
+  background-size: 100px 100px;
+}
+
+.hero-title-artistic {
+  @apply text-[140px] leading-[0.85] font-extrabold tracking-[-6px] uppercase;
+}
+
+.hero-title-outlined {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--text-main);
+}
+
+.accent-block-artistic {
+  @apply bg-accent-neon mix-blend-hard-light;
+}
+
+.artistic-card {
+  @apply bg-surface-dark border-none shadow-[20px_20px_0px_var(--accent-neon)];
+}
+
+.cta-circle-artistic {
+  @apply w-[140px] h-[140px] rounded-full border border-border-gold flex items-center justify-center text-center text-[11px] uppercase tracking-[1px] leading-tight cursor-pointer hover:bg-text-on-dark hover:text-deep-bg transition-all duration-300;
+}
+
+.vertical-label-artistic {
+  @apply fixed right-[-20px] top-1/2 -translate-y-1/2 rotate-90 text-[10px] tracking-[4px] uppercase opacity-30 whitespace-nowrap z-50;
+}
+
+.glass-header {
+  @apply sticky top-0 z-50 w-full transition-all duration-300;
+  background: var(--deep-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.gold-pill {
+  @apply bg-accent-neon text-deep-bg px-6 py-2 rounded-none font-bold uppercase text-xs tracking-widest hover:bg-text-on-dark transition-colors duration-200;
+}
+
+.outline-gold {
+  @apply border border-border-gold text-text-on-dark px-6 py-2 rounded-none font-bold uppercase text-xs tracking-widest hover:bg-text-on-dark hover:text-deep-bg transition-colors duration-200;
+}
+
+.atmospheric-gradient {
+  @apply relative;
+}
+
+.markdown-body {
+  @apply prose prose-invert max-w-none;
+}
